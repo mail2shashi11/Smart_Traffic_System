@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Traffic System</title>
+</head>
+<body>
+    <h2>Upload Traffic Camera Feeds</h2>
+    <form action="/process" method="POST" enctype="multipart/form-data">
+        <label>Lane 1 Video:</label> <input type="file" name="lane_1" required><br><br>
+        <label>Lane 2 Video:</label> <input type="file" name="lane_2" required><br><br>
+        <label>Lane 3 Video:</label> <input type="file" name="lane_3" required><br><br>
+        <label>Lane 4 Video:</label> <input type="file" name="lane_4" required><br><br>
+        <button type="submit">Start Traffic Analysis</button>
+    </form>
+</body>
+</html>

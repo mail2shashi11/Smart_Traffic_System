@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Traffic Dashboard</title>
+    <!-- Import Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h2>Live Traffic Density Analytics</h2>
+    
+    <!-- This canvas is where the chart will be drawn -->
+    <div style="width: 50%;">
+        <canvas id="trafficChart"></canvas>
+    </div>
+
+    <script>
+        // Get the data passed from Flask
+        const trafficData = {{ data | tojson }};
+        
+        const ctx = document.getElementById('trafficChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Lane 1', 'Lane 2', 'Lane 3', 'Lane 4'],
+                datasets: [{
+                    label: 'Vehicle Count',
+                    data: [trafficData.lane_1, trafficData.lane_2, trafficData.lane_3, trafficData.lane_4],
+                    backgroundColor: ['red', 'blue', 'green', 'orange']
+                }]
+            },
+            options: {
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
